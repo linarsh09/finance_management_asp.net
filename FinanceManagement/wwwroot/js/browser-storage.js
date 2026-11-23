@@ -1,3 +1,4 @@
+// Клиентский JavaScript для поведения интерфейса в браузере.
 (() => {
     const storageKey = "finance-management.compact-view";
     const toggle = document.getElementById("density-toggle");

@@ -1,3 +1,4 @@
+// Точка входа и композиционный корень: настраивает зависимости, middleware, маршруты и запуск.
 using FinanceManagement.Data;
 using Microsoft.EntityFrameworkCore;
 using FinanceManagement.Repositories;
@@ -10,11 +11,14 @@ using Microsoft.AspNetCore.Authentication;
 using FinanceManagement.Options;
 
 var builder = WebApplication.CreateBuilder(args);
+// Контекст EF Core получает строку подключения из конфигурации и работает с PostgreSQL.
 builder.Services.AddDbContext<FinanceDbContext>(options => options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 builder.Services.AddMemoryCache();
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
 {
+    // Сессионная cookie не доступна JavaScript; SameSite снижает риск CSRF,
+    // SecurePolicy требует HTTPS, а срок бездействия ограничен получасом.
     options.Cookie.Name = ".FinanceManagement.Session";
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
@@ -24,6 +28,7 @@ builder.Services.AddSession(options =>
 });
 
 builder.Services
+    // В этом приложении удостоверение пользователя восстанавливается обработчиком из сессии.
     .AddAuthentication(SessionAuthenticationHandler.SchemeName)
     .AddScheme<
         AuthenticationSchemeOptions,
@@ -33,6 +38,8 @@ builder.Services
 
 builder.Services.AddAuthorization();
 builder.Services.AddControllersWithViews();
+// Регистрации Scoped создают сервисы на один HTTP-запрос; фабрики дохода и расхода
+// регистрируются одним базовым типом и выбираются по типу категории.
 builder.Services.AddScoped<IAccountRepository, AccountRepository>();
 builder.Services.AddScoped<IAccountService, AccountService>();
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
@@ -98,6 +105,7 @@ var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())
 {
+    // Инициализация выполняется в отдельном scope, поскольку репозитории используют DbContext.
     var initializer = scope.ServiceProvider
         .GetRequiredService<IDatabaseInitializerRepository>();
 
@@ -105,6 +113,8 @@ using (var scope = app.Services.CreateScope())
 }
 
 if (!app.Environment.IsDevelopment()) { app.UseExceptionHandler("/Home/Error"); app.UseHsts(); }
+// Порядок важен: сессия должна быть подключена до аутентификации,
+// чтобы обработчик мог прочитать из неё пользователя.
 app.UseHttpsRedirection();
 app.UseRouting();
 app.UseSession();

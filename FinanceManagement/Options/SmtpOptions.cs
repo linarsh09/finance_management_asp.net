@@ -1,4 +1,5 @@
-﻿namespace FinanceManagement.Options;
+// Типизированные настройки приложения, загружаемые из конфигурации.
+namespace FinanceManagement.Options;
 
 public class SmtpOptions
 {

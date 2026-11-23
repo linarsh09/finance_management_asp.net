@@ -1,4 +1,5 @@
-﻿using FinanceManagement.Services;
+// Интеграция аутентификации ASP.NET Core с состоянием сессии приложения.
+using FinanceManagement.Services;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.Extensions.Options;
 using System.Security.Claims;

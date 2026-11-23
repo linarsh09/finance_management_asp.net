@@ -1,3 +1,4 @@
+// Клиентский JavaScript для поведения интерфейса в браузере.
 document.addEventListener("click", (event) => {
     const button = event.target.closest("[data-password-toggle]");
     if (!button) return;

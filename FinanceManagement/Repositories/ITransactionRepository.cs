@@ -1,4 +1,5 @@
-﻿using FinanceManagement.Models;
+// Репозиторный слой: чтение и запись данных через EF Core; интерфейсы позволяют сервисам не зависеть от конкретного хранилища.
+using FinanceManagement.Models;
 using FinanceManagement.Filters;
 
 namespace FinanceManagement.Repositories;

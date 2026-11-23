@@ -1,3 +1,4 @@
+// HTTP MVC-контроллер: связывает входящий запрос с сервисом и выбирает ответ (View, redirect или HTTP-код).
 using FinanceManagement.DTO;
 using FinanceManagement.Services;
 using Microsoft.AspNetCore.Authentication;
@@ -9,6 +10,13 @@ namespace FinanceManagement.Controllers;
 
 public class UserController : Controller
 {
+    // Этот класс обслуживает страницы регистрации, входа, выхода, подтверждения
+    // адреса почты и восстановления пароля. IUserService проверяет пользователя
+    // и пароль; IEmailConfirmationService работает с кодом подтверждения;
+    // IPasswordResetService отправляет код восстановления и меняет пароль.
+    // После входа контроллер создаёт данные, по которым приложение узнаёт
+    // пользователя в следующих запросах. Все страницы этого класса находятся
+    // в Views/User/ и обычно переходят друг к другу через RedirectToAction.
     private readonly IUserService _userService;
 
     public UserController(
@@ -21,12 +29,23 @@ public class UserController : Controller
         _passwordReset = passwordReset;
     }
 
+    /// <summary>
+    /// Показывает пустую форму регистрации (Views/User/Registry.cshtml).
+    /// При открытии страницы пользователь ещё не создаётся.
+    /// </summary>
     [HttpGet]
     public IActionResult Registry()
     {
         return View(new CreateUserDto());
     }
 
+    /// <summary>
+    /// Принимает имя входа, email и пароль из формы регистрации. Сначала
+    /// проверяет заполнение формы, затем передаёт данные в IUserService для
+    /// создания пользователя. Если регистрация не удалась, возвращает форму
+    /// с ошибкой. Если удалась, просит IEmailConfirmationService отправить код
+    /// на почту и перенаправляет на страницу ConfirmEmail, передав туда email.
+    /// </summary>
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Registry(CreateUserDto dto)
@@ -65,12 +84,22 @@ public class UserController : Controller
             new { email = result.User.Email });
     }
 
+    /// <summary>
+    /// Показывает форму входа (Views/User/Login.cshtml); проверка пароля здесь
+    /// не выполняется, она происходит после отправки формы.
+    /// </summary>
     [HttpGet]
     public IActionResult Login()
     {
         return View(new LoginDto());
     }
 
+    /// <summary>
+    /// Принимает имя входа и пароль. Просит IUserService проверить их. При неверных
+    /// данных снова показывает форму и сообщение об ошибке. При успехе вызывает
+    /// SignInAsync, чтобы сохранить пользователя в сессии, затем перенаправляет
+    /// на главную страницу (Home/Index).
+    /// </summary>
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Login(LoginDto dto)
@@ -96,6 +125,10 @@ public class UserController : Controller
         return RedirectToAction("Index", "Home");
     }
 
+    /// <summary>
+    /// Завершает текущий вход, удаляя данные аутентификации из сессии, и
+    /// перенаправляет пользователя на форму входа (Login).
+    /// </summary>
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Logout()
@@ -106,6 +139,12 @@ public class UserController : Controller
         return RedirectToAction(nameof(Login));
     }
 
+    /// <summary>
+    /// Создаёт набор сведений о вошедшем пользователе: его ID, имя, email и номер
+    /// версии сессии. Передаёт эти сведения ASP.NET Core, который сохраняет вход.
+    /// В последующих запросах контроллеры используют ID, чтобы обращаться к
+    /// данным именно этого пользователя.
+    /// </summary>
     private Task SignInAsync(AuthenticatedUser user)
     {
         var claims = new[]
@@ -135,6 +174,11 @@ public class UserController : Controller
     }
     private readonly IEmailConfirmationService _emailConfirmation;
 
+    /// <summary>
+    /// Показывает форму подтверждения почты (Views/User/ConfirmEmail.cshtml).
+    /// Email передаётся в адресе страницы после регистрации, поэтому форма может
+    /// сразу показать, для какого адреса вводится код.
+    /// </summary>
     [HttpGet]
     public IActionResult ConfirmEmail(string? email)
     {
@@ -144,6 +188,12 @@ public class UserController : Controller
         });
     }
 
+    /// <summary>
+    /// Принимает email и код из формы. Передаёт их IEmailConfirmationService,
+    /// который проверяет код и отмечает адрес подтверждённым. При ошибке
+    /// возвращает форму с сообщением; при успехе сообщает о подтверждении и
+    /// отправляет пользователя на Login.
+    /// </summary>
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ConfirmEmail(ConfirmEmailDto model)
@@ -170,6 +220,11 @@ public class UserController : Controller
         return RedirectToAction(nameof(Login));
     }
 
+    /// <summary>
+    /// Принимает email с формы повторной отправки кода и просит
+    /// IEmailConfirmationService выслать новый код. Добавляет сообщение о
+    /// результате и открывает страницу ConfirmEmail для того же email.
+    /// </summary>
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ResendEmailCode(
@@ -200,12 +255,22 @@ public class UserController : Controller
 
     private readonly IPasswordResetService _passwordReset;
 
+    /// <summary>
+    /// Показывает форму восстановления пароля (Views/User/ForgotPassword.cshtml).
+    /// Пользователь указывает email, на который должен прийти код.
+    /// </summary>
     [HttpGet]
     public IActionResult ForgotPassword()
     {
         return View(new ForgotPasswordDto());
     }
 
+    /// <summary>
+    /// Принимает email и просит IPasswordResetService отправить код для смены
+    /// пароля. При ошибке возвращает форму с пояснением. При успешной обработке
+    /// показывает нейтральное сообщение и перенаправляет на ResetPassword,
+    /// передавая email для следующего шага.
+    /// </summary>
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ForgotPassword(
@@ -237,6 +302,11 @@ public class UserController : Controller
             new { email = model.Email.Trim() });
     }
 
+    /// <summary>
+    /// Показывает форму установки нового пароля (Views/User/ResetPassword.cshtml).
+    /// Email переносится из предыдущего шага; пользователь вводит код из письма
+    /// и новый пароль.
+    /// </summary>
     [HttpGet]
     public IActionResult ResetPassword(string? email)
     {
@@ -246,6 +316,12 @@ public class UserController : Controller
         });
     }
 
+    /// <summary>
+    /// Принимает email, код из письма и новый пароль. Передаёт данные
+    /// IPasswordResetService для проверки кода и изменения пароля. При ошибке
+    /// снова показывает форму. При успехе завершает текущий вход, сообщает об
+    /// изменении и направляет на Login, где нужно войти с новым паролем.
+    /// </summary>
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ResetPassword(

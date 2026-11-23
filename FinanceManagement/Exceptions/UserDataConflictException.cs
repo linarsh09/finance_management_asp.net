@@ -1,4 +1,5 @@
-﻿namespace FinanceManagement.Exceptions;
+// Исключение предметной области для конфликта пользовательских данных.
+namespace FinanceManagement.Exceptions;
 
 public class UserDataConflictException : Exception
 {

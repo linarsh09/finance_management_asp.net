@@ -1,4 +1,5 @@
-﻿using FinanceManagement.Models;
+// Фабрика инкапсулирует создание нужного вида финансовой операции.
+using FinanceManagement.Models;
 
 namespace FinanceManagement.Factories;
 

@@ -1,4 +1,5 @@
-﻿namespace FinanceManagement.Validation;
+// Переиспользуемые правила проверки пользовательских значений.
+namespace FinanceManagement.Validation;
 
 public static class ValidationPatterns
 {

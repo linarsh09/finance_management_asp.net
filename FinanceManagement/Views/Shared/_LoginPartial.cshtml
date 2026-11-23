@@ -1,12 +1,13 @@
+@* Назначение файла описано в корневом README.md. *@
 <ul class="navbar-nav">
 @if (User.Identity?.IsAuthenticated == true)
 {
-    <li class="nav-item"><span class="nav-link text-dark">@User.Identity.Name</span></li>
-    <li class="nav-item"><form asp-controller="User" asp-action="Logout" method="post"><button type="submit" class="nav-link btn btn-link text-dark">Выйти</button></form></li>
+    <li class="nav-item"><span class="nav-link user-greeting">Здравствуйте, @User.Identity.Name</span></li>
+    <li class="nav-item"><form asp-controller="User" asp-action="Logout" method="post"><button type="submit" class="nav-link btn btn-link logout-link">Выйти</button></form></li>
 }
 else
 {
-    <li class="nav-item"><a class="nav-link text-dark" asp-controller="User" asp-action="Registry">Регистрация</a></li>
-    <li class="nav-item"><a class="nav-link text-dark" asp-controller="User" asp-action="Login">Войти</a></li>
+    <li class="nav-item"><a class="nav-link register-link" asp-controller="User" asp-action="Registry">Регистрация</a></li>
+    <li class="nav-item"><a class="nav-link login-link" asp-controller="User" asp-action="Login">Войти</a></li>
 }
 </ul>

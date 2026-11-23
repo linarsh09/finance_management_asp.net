@@ -1,4 +1,5 @@
-﻿namespace FinanceManagement.Services;
+// Сервисный слой: сценарии и бизнес-правила. Интерфейс задаёт контракт; реализация координирует репозитории и инфраструктуру.
+namespace FinanceManagement.Services;
 
 public record AuthenticatedUser(
     int Id,

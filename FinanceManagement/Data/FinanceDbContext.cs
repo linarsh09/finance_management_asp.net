@@ -1,3 +1,4 @@
+// Настройка модели Entity Framework Core и связь прикладного кода с PostgreSQL.
 //using FinanceManagement.Models;
 //using Microsoft.EntityFrameworkCore;
 //namespace FinanceManagement.Data;

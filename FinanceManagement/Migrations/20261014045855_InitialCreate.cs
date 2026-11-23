@@ -1,4 +1,5 @@
-﻿using System;
+// Версия схемы PostgreSQL, созданная EF Core. Up применяет изменение, Down отменяет его.
+using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 

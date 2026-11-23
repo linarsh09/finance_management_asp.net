@@ -1,4 +1,5 @@
-﻿using FinanceManagement.Models;
+// Сервисный слой: сценарии и бизнес-правила. Интерфейс задаёт контракт; реализация координирует репозитории и инфраструктуру.
+using FinanceManagement.Models;
 using FinanceManagement.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;

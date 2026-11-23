@@ -1,4 +1,5 @@
-﻿namespace FinanceManagement.Models;
+// Модель предметной области или ViewModel для передачи данных между MVC и Razor. Сущности могут отображаться в таблицы БД.
+namespace FinanceManagement.Models;
 
 public class CurrencyTotalsViewModel
 {

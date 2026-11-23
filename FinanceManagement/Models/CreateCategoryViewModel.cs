@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+// Модель предметной области или ViewModel для передачи данных между MVC и Razor. Сущности могут отображаться в таблицы БД.
+using System.ComponentModel.DataAnnotations;
 using FinanceManagement.Validation;
 
 namespace FinanceManagement.Models;

@@ -1,4 +1,5 @@
-﻿using FinanceManagement.Filters;
+// Пошаговая сборка параметров запроса из необязательных условий.
+using FinanceManagement.Filters;
 
 namespace FinanceManagement.Builders;
 

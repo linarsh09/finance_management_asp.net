@@ -1,3 +1,4 @@
+// Модель предметной области или ViewModel для передачи данных между MVC и Razor. Сущности могут отображаться в таблицы БД.
 using System.ComponentModel.DataAnnotations;
 namespace FinanceManagement.Models;
 public class Category

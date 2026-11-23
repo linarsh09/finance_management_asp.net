@@ -1,58 +1,59 @@
-﻿<!DOCTYPE html>
+@* Общая рамка страниц: навигация, основная область, подвал и подключение библиотек. *@
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - FinanceManagement</title>
+    <title>@ViewData["Title"] — Финансы рядом</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/FinanceManagement.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">FinanceManagement</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Categories" asp-action="Index">Категории</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Transactions" asp-action="Index">Операции</a>
-                        </li>
-                    </ul>
-                    <partial name="_LoginPartial" />
-                    @if (User.Identity?.IsAuthenticated == true)
-                    {
-                        <button id="density-toggle" class="btn btn-sm btn-outline-secondary ms-2" type="button" aria-pressed="false">Компактный вид</button>
-                    }
+    <div class="site-frame">
+        <header class="site-header">
+            <nav class="navbar navbar-expand-lg" aria-label="Главная навигация">
+                <div class="container-fluid px-0">
+                    <a class="navbar-brand brand-lockup" asp-controller="Home" asp-action="Index">
+                        <span class="brand-mark" aria-hidden="true">
+                            <svg viewBox="0 0 40 40" fill="none"><path d="M20 5v29M20 19C11 19 8 13 9 9c7 0 11 4 11 10Zm0 5c8 0 12-5 11-10-7 0-11 4-11 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 34h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        </span>
+                        <span class="brand-copy"><strong>Финансы рядом</strong><small>спокойно о деньгах</small></span>
+                    </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Открыть меню">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="mainNavigation">
+                        <ul class="navbar-nav mx-auto site-links">
+                            <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Обзор</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Transactions" asp-action="Index">Операции</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Categories" asp-action="Index">Категории</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Transfers" asp-action="Create">Переводы</a></li>
+                        </ul>
+                        <div class="header-account">
+                            <partial name="_LoginPartial" />
+                        </div>
+                        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Включить тёмную тему">
+                            <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+                            <span class="theme-toggle-label">Тёмная тема</span>
+                        </button>
+                    </div>
                 </div>
-            </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
+            </nav>
+        </header>
+
+        <main class="page-content" role="main">
             @RenderBody()
         </main>
+
+        <footer class="site-footer">
+            <span>© 2026 Финансы рядом</span>
+            <span>Ваши решения — в вашем ритме</span>
+            <a asp-controller="Home" asp-action="Privacy">Конфиденциальность</a>
+        </footer>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - FinanceManagement - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

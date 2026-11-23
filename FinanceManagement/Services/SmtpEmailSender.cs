@@ -1,4 +1,5 @@
-﻿using FinanceManagement.Options;
+// Сервисный слой: сценарии и бизнес-правила. Интерфейс задаёт контракт; реализация координирует репозитории и инфраструктуру.
+using FinanceManagement.Options;
 using MailKit;
 using MailKit.Net.Smtp;
 using MailKit.Security;

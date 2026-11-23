@@ -1,3 +1,4 @@
+// Версия схемы PostgreSQL, созданная EF Core. Up применяет изменение, Down отменяет его.
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable

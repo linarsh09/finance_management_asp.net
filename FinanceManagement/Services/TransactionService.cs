@@ -1,4 +1,5 @@
-﻿using FinanceManagement.Factories;
+// Сервисный слой: сценарии и бизнес-правила. Интерфейс задаёт контракт; реализация координирует репозитории и инфраструктуру.
+using FinanceManagement.Factories;
 using FinanceManagement.Models;
 using FinanceManagement.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -64,6 +65,8 @@ public class TransactionService : ITransactionService
 
         try
         {
+            // Serializable защищает проверку баланса от параллельного расхода:
+            // две одновременные операции не должны обе увидеть один и тот же остаток.
             result = await _repository
                 .ExecuteSerializableAsync<OperationResult>(async () =>
                 {
@@ -102,6 +105,7 @@ public class TransactionService : ITransactionService
 
                     if (category.Type == TransactionType.Expense)
                     {
+                        // Доход не ограничен остатком, расход должен быть доступен на момент записи.
                         var balance = await _repository.GetBalanceAsync(
                             account.Id, userId);
 
@@ -145,6 +149,7 @@ public class TransactionService : ITransactionService
             ?? (exception as DbUpdateException)?.InnerException
                 as PostgresException;
 
+        // 40001 — serialization failure, 40P01 — взаимная блокировка PostgreSQL.
         return postgresException?.SqlState is "40001" or "40P01";
     }
 
@@ -171,6 +176,7 @@ public class TransactionService : ITransactionService
                         transaction.AccountId, userId);
 
                     var balanceAfterDelete =
+                        // Удаление дохода уменьшает остаток, удаление расхода возвращает потраченное.
                         transaction.Type == TransactionType.Income
                             ? balance - transaction.Amount
                             : balance + transaction.Amount;
@@ -292,6 +298,8 @@ public class TransactionService : ITransactionService
                         userId, model, account, category);
 
                     var oldEffect =
+                        // Представляем доход положительным эффектом, расход — отрицательным:
+                        // так пересчёт остатка при переносе операции между счетами одинаков для обоих типов.
                         transaction.Type == TransactionType.Income
                             ? transaction.Amount
                             : -transaction.Amount;
