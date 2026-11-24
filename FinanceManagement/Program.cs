@@ -37,7 +37,17 @@ builder.Services
             options => { });
 
 builder.Services.AddAuthorization();
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews().AddMvcOptions(options =>
+{
+    var messages = options.ModelBindingMessageProvider;
+    messages.SetAttemptedValueIsInvalidAccessor((value, field) => $"Значение «{value}» недопустимо для поля «{field}».");
+    messages.SetValueMustBeANumberAccessor(field => $"Поле «{field}» должно содержать число.");
+    messages.SetValueIsInvalidAccessor(value => $"Значение «{value}» недопустимо.");
+    messages.SetMissingBindRequiredValueAccessor(field => $"Не указано значение поля «{field}».");
+    messages.SetMissingKeyOrValueAccessor(() => "Укажите значение.");
+    messages.SetUnknownValueIsInvalidAccessor(field => $"Значение поля «{field}» недопустимо.");
+    messages.SetValueMustNotBeNullAccessor(field => $"Поле «{field}» обязательно.");
+});
 // Регистрации Scoped создают сервисы на один HTTP-запрос; фабрики дохода и расхода
 // регистрируются одним базовым типом и выбираются по типу категории.
 builder.Services.AddScoped<IAccountRepository, AccountRepository>();

@@ -24,7 +24,7 @@ public class CreateTransactionViewModel
     public DateOnly Date { get; set; } =
         DateOnly.FromDateTime(DateTime.Today);
 
-    [StringLength(500)]
+    [StringLength(50, ErrorMessage = "Примечание должно содержать не более 50 символов")]
     [Display(Name = "Примечание")]
     public string? Note { get; set; }
 }

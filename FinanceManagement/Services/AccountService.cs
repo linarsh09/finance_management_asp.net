@@ -7,6 +7,9 @@ namespace FinanceManagement.Services;
 
 public class AccountService : IAccountService
 {
+    public Task<bool> ExistsByNameAsync(int userId, string name) =>
+        _repository.ExistsByNameAsync(userId, name.Trim());
+
     private readonly IAccountRepository _repository;
     private readonly IMemoryCache _cache;
 
@@ -35,7 +38,7 @@ public class AccountService : IAccountService
 
         var account = new Account
         {
-            Name = model.Name.Trim(),
+            Name = string.IsNullOrWhiteSpace(model.Name) ? "счет" : model.Name.Trim(),
             CurrencyCode = model.CurrencyCode,
             UserId = userId
         };

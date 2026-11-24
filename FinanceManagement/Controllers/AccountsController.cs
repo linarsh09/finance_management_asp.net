@@ -50,8 +50,29 @@ public class AccountsController : Controller
             return Challenge();
         }
 
+        var useDefaultName = string.IsNullOrWhiteSpace(model.Name);
+        model.Name = useDefaultName ? "Счет" : model.Name!.Trim();
+
         if (!ModelState.IsValid)
         {
+            return View(model);
+        }
+
+        if (useDefaultName)
+        {
+            var suffix = 0;
+            var candidate = "счет";
+            while (await _accountService.ExistsByNameAsync(userId, candidate))
+            {
+                candidate = $"счет {++suffix}";
+            }
+
+            model.Name = candidate;
+        }
+        else if (await _accountService.ExistsByNameAsync(userId, model.Name))
+        {
+            ModelState.AddModelError(nameof(model.Name),
+                "Счёт с таким названием уже существует");
             return View(model);
         }
 

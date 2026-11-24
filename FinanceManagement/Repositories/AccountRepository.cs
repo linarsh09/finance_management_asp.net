@@ -20,6 +20,12 @@ public class AccountRepository : IAccountRepository
         await _context.SaveChangesAsync();
     }
 
+    public Task<bool> ExistsByNameAsync(int userId, string name)
+    {
+        return _context.Accounts.AnyAsync(a =>
+            a.UserId == userId && a.Name.ToLower() == name.ToLower());
+    }
+
     public Task<List<AccountSummaryViewModel>> GetSummariesAsync(int userId)
     {
         return _context.Accounts

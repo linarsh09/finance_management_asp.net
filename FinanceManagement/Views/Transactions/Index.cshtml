@@ -39,6 +39,7 @@
                id="dateFrom"
                name="dateFrom"
                value="@ViewBag.DateFrom"
+               max="@DateOnly.FromDateTime(DateTime.Today).ToString("yyyy-MM-dd")"
                class="form-control" />
     </div>
 
@@ -48,6 +49,7 @@
                id="dateTo"
                name="dateTo"
                value="@ViewBag.DateTo"
+               max="@DateOnly.FromDateTime(DateTime.Today).ToString("yyyy-MM-dd")"
                class="form-control" />
     </div>
 

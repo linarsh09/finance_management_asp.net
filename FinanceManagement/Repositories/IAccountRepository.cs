@@ -7,5 +7,7 @@ public interface IAccountRepository
 {
     Task AddAsync(Account account);
 
+    Task<bool> ExistsByNameAsync(int userId, string name);
+
     Task<List<AccountSummaryViewModel>> GetSummariesAsync(int userId);
 }
