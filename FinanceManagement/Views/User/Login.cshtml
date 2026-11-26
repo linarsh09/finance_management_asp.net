@@ -1,0 +1,55 @@
+@* Назначение файла описано в корневом README.md. *@
+@using FinanceManagement.DTO
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model LoginDto
+@{
+    ViewData["Title"] = "Вход";
+}
+@if (TempData["SuccessMessage"] is string message)
+{
+    <div class="alert alert-success">@message</div>
+}
+
+
+
+<section class="auth-layout">
+    <div class="auth-card">
+        <span class="eyebrow">РАДЫ ВАС ВИДЕТЬ</span>
+        <h1>С возвращением</h1>
+        <p class="auth-intro">Войдите, чтобы продолжить заботиться о своих финансах.</p>
+        <form asp-action="Login" method="post" class="auth-form">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="LoginOrEmail" class="form-label"></label>
+                <input asp-for="LoginOrEmail" class="form-control" autocomplete="username" placeholder="Например, anna или anna@mail.ru" />
+                <span asp-validation-for="LoginOrEmail" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label">Пароль</label>
+                <div class="input-group">
+                    <input asp-for="Password" type="password" class="form-control" autocomplete="current-password" placeholder="Введите пароль" />
+                    <button type="button" class="btn btn-outline-secondary password-toggle" data-password-toggle data-target="Password" aria-label="Показать пароль" aria-pressed="false">
+                        <svg data-eye width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                        <svg data-eye-off class="d-none" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15.5 15.5 0 0 1-3 3.8M6.2 6.2C3.5 8.1 2 12 2 12s3.6 7 10 7a10.5 10.5 0 0 0 4-.8"/></svg>
+                    </button>
+                </div>
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            <button class="btn btn-accent auth-submit" type="submit">Войти в аккаунт <span>→</span></button>
+        </form>
+        <div class="auth-links">
+            <a asp-controller="User" asp-action="ForgotPassword">Забыли пароль?</a>
+            <a asp-controller="User" asp-action="ConfirmEmail">Подтвердить почту или запросить код</a>
+        </div>
+        <div class="auth-signup">Впервые здесь? <a asp-controller="User" asp-action="Registry">Создать аккаунт</a></div>
+    </div>
+    <aside class="auth-aside">
+        <div class="auth-aside-decoration"><span>✳</span><i></i><b></b></div>
+        <span class="eyebrow">ФИНАНСЫ БЕЗ СУЕТЫ</span>
+        <h2>Порядок в цифрах.<br /><em>Спокойствие в голове.</em></h2>
+        <p>Записывайте важное, замечайте привычки и двигайтесь к своим целям в удобном темпе.</p>
+        <div class="aside-points"><span><b>01</b> Все счета рядом</span><span><b>02</b> Понятная история</span><span><b>03</b> Ваши решения</span></div>
+        <div class="aside-bottom">Маленькие шаги тоже ведут вперёд <span>↗</span></div>
+    </aside>
+</section>
+<script src="~/js/password-visibility.js" asp-append-version="true"></script>

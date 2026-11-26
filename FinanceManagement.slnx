@@ -1,0 +1,4 @@
+<!-- Решение Visual Studio перечисляет проекты рабочего решения. -->
+<Solution>
+  <Project Path="FinanceManagement/FinanceManagement.csproj" />
+</Solution>

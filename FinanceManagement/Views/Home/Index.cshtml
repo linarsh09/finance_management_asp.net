@@ -1,0 +1,94 @@
+@* Главная панель: приветствие, быстрые действия и карточки счетов. *@
+@model List<FinanceManagement.Models.AccountSummaryViewModel>
+
+@{
+    ViewData["Title"] = "Мои финансы";
+    var totalAccounts = Model.Count;
+}
+
+@if (TempData["SuccessMessage"] is string message)
+{
+    <div class="alert alert-success app-alert" role="status">@message</div>
+}
+@if (TempData["ErrorMessage"] is string errorMessage)
+{
+    <div class="alert alert-danger app-alert" role="alert">@errorMessage</div>
+}
+
+<section class="welcome-hero">
+    <div class="welcome-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> ВАШ ФИНАНСОВЫЙ ДНЕВНИК</span>
+        <h1>Деньги любят<br /><em>ясность и порядок</em></h1>
+        <p>Все счета, расходы и планы — в одном спокойном и понятном месте.</p>
+        <div class="hero-actions">
+            <a asp-controller="Transactions" asp-action="Create" class="btn btn-accent">Добавить операцию <span aria-hidden="true">↗</span></a>
+            <a asp-controller="Accounts" asp-action="Create" class="btn btn-soft">Открыть счёт</a>
+        </div>
+        <div class="hero-note"><span class="note-icon">✳</span> Небольшие шаги каждый день помогают видеть большую картину.</div>
+    </div>
+    <div class="welcome-art" aria-label="Иллюстрация роста сбережений">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-spark spark-one">✦</div><div class="art-spark spark-two">✳</div>
+        <div class="art-card">
+            <div class="art-card-top"><span>ВАШИ ФИНАНСЫ</span><span class="art-card-dot">●</span></div>
+            <div class="art-balance-label">Порядок начинается с малого</div>
+            <div class="art-balance">+ ясность <span>↗</span></div>
+            <div class="chart-wrap">
+                <div class="chart-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <svg class="chart-line" viewBox="0 0 360 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 88 C34 82 36 62 68 68 S110 84 138 60 S178 62 205 43 S242 59 268 35 S307 44 330 20 S348 22 360 8" /></svg>
+            </div>
+            <div class="chart-caption"><span>Ваш путь к целям</span><span>шаг за шагом</span></div>
+        </div>
+        <div class="art-badge"><span class="badge-leaf">✿</span><span>Ваши деньги<br /><strong>под контролем</strong></span></div>
+        <div class="art-stem stem-one"></div><div class="art-stem stem-two"></div>
+    </div>
+</section>
+
+<section class="principles" aria-label="Преимущества приложения">
+    <article class="principle"><span class="principle-icon">◉</span><div><h2>Всё на виду</h2><p>Счета и остатки собраны в одном месте.</p></div></article>
+    <article class="principle"><span class="principle-icon">↗</span><div><h2>Без лишнего</h2><p>Записывайте доходы и расходы за пару минут.</p></div></article>
+    <article class="principle"><span class="principle-icon">✿</span><div><h2>Ваш темп</h2><p>Понятная история помогает замечать привычки.</p></div></article>
+    <article class="principle"><span class="principle-icon">⌂</span><div><h2>Ваши правила</h2><p>Создавайте категории под свою жизнь.</p></div></article>
+</section>
+
+<section class="accounts-section">
+    <div class="section-heading">
+        <div><span class="eyebrow">ВАША КАРТИНА СЕЙЧАС</span><h2>Мои счета <span class="count-pill">@totalAccounts</span></h2></div>
+        <div class="section-links">
+            <a asp-controller="Transactions" asp-action="Index" class="text-link">История операций <span>→</span></a>
+            <a asp-controller="Transfers" asp-action="Create" class="btn btn-outline-sage">Перевести между счетами</a>
+        </div>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state">
+            <div class="empty-icon">＋</div>
+            <h3>Начните с первого счёта</h3>
+            <p>Добавьте наличные, карту или накопления — и ведите их в одном месте.</p>
+            <a asp-controller="Accounts" asp-action="Create" class="btn btn-accent">Создать счёт</a>
+        </div>
+    }
+    else
+    {
+        <div class="account-grid">
+            @foreach (var account in Model)
+            {
+                <article class="account-card">
+                    <div class="account-card-top"><span class="account-icon">↗</span><span class="account-currency">@account.CurrencyCode</span></div>
+                    <div class="account-name">@account.Name</div>
+                    <div class="account-balance-label">Текущий баланс</div>
+                    <div class="account-balance">@account.Balance.ToString("N2") <small>@account.CurrencyCode</small></div>
+                    <a asp-controller="Transactions" asp-action="Create" class="account-action">Добавить операцию <span>→</span></a>
+                </article>
+            }
+            <a asp-controller="Accounts" asp-action="Create" class="account-add-card"><span>＋</span><strong>Добавить счёт</strong><small>Карта, наличные или накопления</small></a>
+        </div>
+    }
+</section>
+
+<section class="bottom-promo">
+    <div class="promo-mark">✳</div>
+    <div><span class="eyebrow">ХОРОШЕЕ НАЧИНАЕТСЯ С ПРОСТОГО</span><h2>Каждая запись — шаг к финансовой уверенности</h2><p>Добавьте новую операцию или посмотрите, как менялись ваши расходы.</p></div>
+    <a asp-controller="Transactions" asp-action="Index" class="btn btn-light-sage">Открыть историю <span>→</span></a>
+</section>
